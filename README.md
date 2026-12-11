@@ -4,6 +4,8 @@
 Mac.
 
 ```sh
+brew tap topazoo/deckd
+brew trust --formula topazoo/deckd/deckd   # Homebrew loads formulae from other taps only once trusted
 brew install topazoo/deckd/deckd
 deckd install -yes
 ```

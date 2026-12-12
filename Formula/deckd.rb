@@ -1,8 +1,8 @@
 class Deckd < Formula
   desc "Elgato Stream Deck as a live panel for development work"
   homepage "https://github.com/Topazoo/deckd"
-  url "https://github.com/Topazoo/deckd/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "581882c87ea0f5d4adc57ad2cb1d3839cde7edfea64d738a439af960d8b7f14e"
+  url "https://github.com/Topazoo/deckd/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "c0cd8751ef218f86cfc3bf15a1b44e760378e73f130067ea8f1429a81f0a4d60"
   license "MIT"
 
   depends_on "go" => :build

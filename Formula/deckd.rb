@@ -17,6 +17,15 @@ class Deckd < Formula
       -extldflags=-Wl,-sectcreate,__TEXT,__info_plist,scripts/console-macos.plist
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/deckd"
+    # Node resolves import.meta.url through Homebrew's opt symlink, but leaves
+    # argv[1] as typed. Compare physical paths when running the sample directly.
+    inreplace "sdk/typescript/examples/cache.mjs" do |s|
+      s.gsub! 'import { pathToFileURL } from "node:url";',
+              "import { pathToFileURL } from \"node:url\";\nimport { existsSync, realpathSync } from \"node:fs\";"
+      s.gsub! "import.meta.url === pathToFileURL(process.argv[1]).href",
+              "existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href"
+    end
+
     # Preserve relative links in the guides and imports in the examples.
     pkgshare.install "sdk", "docs", "examples", "integrations", "app", "cmd", "deck", "internal", "scripts"
     pkgshare.install "go.mod", "go.sum", "EXTENDING.md", "README.md", "ARCHITECTURE.md", "SECURITY.md", "LICENSE"
